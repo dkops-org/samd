@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06152f">
+  <meta name="description" content="Midnight Sun Market brings groceries, household supplies and everyday essentials to your door. Scheduled or on-demand delivery in our local service area.">
+  <link rel="canonical" href="https://storeatmydoor.ca{{ request.path if request.path != '/' else '/' }}">
+  <title>{% block title %}Midnight Sun Market — StoreAtMyDoor.ca{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}" aria-label="Midnight Sun Market home">
+    <span class="sunmark" aria-hidden="true"><i></i></span>
+    <span class="brand-words">MIDNIGHT SUN <b>MARKET</b></span>
+  </a>
+  <nav>
+    <a href="{{ url_for('home') }}#how-it-works">How it works</a>
+    <a class="nav-cta" href="{{ url_for('contact') }}">Get in touch <span>↗</span></a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+  <a class="footer-brand" href="{{ url_for('home') }}">MIDNIGHT SUN MARKET</a>
+  <span>Groceries · Household supplies · Everyday essentials</span>
+  <a href="https://storeatmydoor.ca">StoreAtMyDoor.ca</a>
+</footer>
+</body>
+</html>

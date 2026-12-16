@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Contact & Delivery Enquiry — Midnight Sun Market{% endblock %}
+{% block content %}
+<section class="contact-layout">
+  <aside class="contact-aside">
+    <p class="eyebrow">START A CONVERSATION</p>
+    <h1>What's<br>on your<br><em>list?</em></h1>
+    <p class="aside-copy">Tell us what you're looking for and where you'd like it delivered. Approximate details are perfectly fine — we'll clarify the rest together.</p>
+    <div class="aside-steps"><b>01</b><span>Share your list.</span><span>02 We'll follow up.</span><span>03 Confirm delivery.</span></div>
+    <a class="back-link" href="{{ url_for('home') }}">← Back to home</a>
+  </aside>
+  <section class="form-panel" id="contact">
+    {% if submitted %}
+      <div class="success-state">
+        <span class="success-mark">✓</span>
+        <p class="eyebrow">ENQUIRY RECEIVED</p>
+        <h2>Thanks. We'll be in touch.</h2>
+        <p>Your enquiry has been submitted. We'll follow up using the contact details you provided.</p>
+        <a class="button button-dark" href="{{ url_for('home') }}">Back to home <span>↗</span></a>
+      </div>
+    {% else %}
+      <div class="form-heading"><span>STOREATMYDOOR.CA / DELIVERY ENQUIRY</span><b>✳</b></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-list">{% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      <form class="quote-form" method="post" action="{{ url_for('contact') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid">
+          <label>Your name<input name="name" required maxlength="100" value="{{ values.get('name', '') if values else '' }}" autocomplete="name"></label>
+          <label>Email address<input name="email" type="email" required maxlength="254" value="{{ values.get('email', '') if values else '' }}" autocomplete="email"></label>
+          <label>Phone (optional)<input name="phone" type="tel" maxlength="40" value="{{ values.get('phone', '') if values else '' }}" autocomplete="tel"></label>
+          <label>Delivery location<input name="location" maxlength="120" placeholder="City or postal code" value="{{ values.get('location', '') if values else '' }}"></label>
+          <label class="full">What are you looking for?
+            <select name="shopping_needs">
+              <option value="">Select a category (optional)</option>
+              {% for option in ["Groceries","Household supplies","Everyday essentials","Mixed shopping list","Something else"] %}
+              <option value="{{ option }}" {% if values and values.get('shopping_needs') == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="full">When would you like delivery?
+            <select name="delivery_timing">
+              <option value="">Not sure yet</option>
+              {% for option in ["As soon as available","Today / urgent","Tomorrow","A specific day or time","Regular / scheduled delivery"] %}
+              <option value="{{ option }}" {% if values and values.get('delivery_timing') == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="full">Tell us a little more<textarea name="message" required maxlength="5000" rows="5" placeholder="Your shopping list, preferred brands or sizes, delivery instructions, questions...">{{ values.get('message', '') if values else '' }}</textarea></label>
+        </div>
+        <div class="form-bottom"><p>Submitting this form sends your enquiry to Midnight Sun Market. Your email is used only to respond to you.</p><button class="button button-dark" type="submit">Send enquiry <span>↗</span></button></div>
+      </form>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}
