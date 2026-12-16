@@ -14,7 +14,7 @@ run:
 	$(PYTHON) app.py
 
 start:
-	STOREATMYDOOR_PORT=$(PORT) $(GUNICORN) --config gunicorn.conf.py --daemon
+	SAMD_PORT=$(PORT) $(GUNICORN) --config gunicorn.conf.py --daemon
 
 stop:
 	@if [ -e gunicorn.$(PORT).pid ]; then kill $$(cat gunicorn.$(PORT).pid); else echo "No PID file for port $(PORT)"; fi
