@@ -20,8 +20,8 @@ def create_app():
     app.config.update(
         SECRET_KEY=os.environ.get("FLASK_SECRET_KEY", "change-this-before-deployment"),
         MAX_CONTENT_LENGTH=32 * 1024,
-        SES_SOURCE=os.environ.get("SES_SOURCE", ""),
-        SES_TO=os.environ.get("SES_TO", ""),
+        SES_SOURCE=os.environ.get("SES_SOURCE", "dk-ses-test@nth.ca"),
+        SES_TO=os.environ.get("SES_TO", "dk-ses-test@nth.ca"),
         SITE_NAME="Midnight Sun Market",
     )
 
@@ -134,7 +134,7 @@ def create_app():
         ])
 
         try:
-            ses = boto3.client("ses", region_name=os.getenv("AWS_REGION") or "ca-central-1")
+            ses = boto3.client("ses")
             response = ses.send_email(
                 Source=source,
                 Destination={"ToAddresses": [destination]},
